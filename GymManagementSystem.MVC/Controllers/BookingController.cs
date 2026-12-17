@@ -16,6 +16,7 @@ namespace GymManagementSystem.PL.Controllers
 
         public async Task<IActionResult> Index()
         {
+            //Hello Main
             var Sessions = await _bookingService.GetSessionsAsync();
             return View(Sessions.Data);
         }
