@@ -163,7 +163,7 @@ namespace GymManagementSystem.BLL.Services.Bookings.Classes
         public async Task<Result<IEnumerable<SessionViewModel>>> GetSessionsAsync()
         {
             var bookings = await _unitOfWork.Srepo.GetSessionWithTrainerAndCategoryAsync(s => s.EndDate >= DateTime.Now);
-            if (!bookings.Any()) return null!;
+            if (!bookings.Any()) Result<IEnumerable<SessionViewModel>>.NotFound("Neither Upcoming Nor Ongoing Sessions Was Found");
 
             var mapped = bookings.Select(x => new SessionViewModel
             {

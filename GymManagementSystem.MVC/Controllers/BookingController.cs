@@ -18,7 +18,11 @@ namespace GymManagementSystem.PL.Controllers
         {
             //Hello Main
             var Sessions = await _bookingService.GetSessionsAsync();
-            return View(Sessions.Data);
+            if(Sessions.Success)
+                return View(Sessions.Data);
+            TempData["ErrorMessage"] = Sessions.Error;
+            return View();
+
         }
         [HttpGet]
         public async Task<IActionResult> GetMembersForUpcomingSession(int SessionId)
@@ -39,7 +43,7 @@ namespace GymManagementSystem.PL.Controllers
         public async Task<IActionResult> Create(int SessionId)
         {
             var members = await _bookingService.GetMembersForDropDownAsync(SessionId);
-
+            
             ViewBag.Members = new SelectList(members.Data, "Id", "Name");
 
             var mapped = new CreateBookingVM
