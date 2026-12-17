@@ -1,0 +1,77 @@
+﻿@model EditSessionVM
+
+@{
+    ViewData["Title"] = "Edit Session";
+}
+
+<div class="container mt-4">
+    <!-- Page Header -->
+    <div class="mb-4">
+        <h3 class="fw-bold text-primary mb-1" style="color: #0b198f !important;">Edit Session</h3>
+        <p class="text-muted small">Update session details</p>
+    </div>
+
+    <!-- Main Form Card -->
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-body p-4">
+                    <form asp-action="UpdateSession" method="post">
+                        <!-- Hidden Id for Binding -->
+                        <input type="hidden" asp-for="Id" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- Start Date & End Date Row -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="StartDate" class="form-label fw-semibold">
+                                    Start Date <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="StartDate" type="datetime-local" class="form-control"
+                                       value="@Model.StartDate.ToString("yyyy-MM-ddTHH:mm")" />
+                                <span asp-validation-for="StartDate" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="EndDate" class="form-label fw-semibold">
+                                    End Date <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="EndDate" type="datetime-local" class="form-control"
+                                       value="@Model.EndDate.ToString("yyyy-MM-ddTHH:mm")" />
+                                <span asp-validation-for="EndDate" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Capacity -->
+                        <div class="mb-4">
+                            <label asp-for="Capacity" class="form-label fw-semibold">
+                                Capacity <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="Capacity" type="number" class="form-control" min="1" />
+                            <div class="form-text text-muted">e.g., 20 participants max</div>
+                            <span asp-validation-for="Capacity" class="text-danger small"></span>
+                        </div>
+
+                        <hr class="my-4 text-muted opacity-25" />
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a asp-action="Index" class="btn btn-outline-primary px-4" style="border-color: #0b198f; color: #0b198f;">
+                                &larr; Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary px-4" style="background-color: #0b198f; border-color: #0b198f;">
+                                &#10003; Update Session
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="Alert.cshtml"/>
+}

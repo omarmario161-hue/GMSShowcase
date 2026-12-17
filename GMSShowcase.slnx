@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../../../../../ASPNET Projects/GymManagementSystemBackUp From Laptop/GymManagementSystem.BLL/GymManagementSystem.BLL.csproj" />
+  <Project Path="../../../../../ASPNET Projects/GymManagementSystemBackUp From Laptop/GymManagementSystem.DAL/GymManagementSystem.DAL.csproj" />
+  <Project Path="../../../../../ASPNET Projects/GymManagementSystemBackUp From Laptop/GymManagementSystem.MVC/GymManagementSystem.PL.csproj" />
+</Solution>
