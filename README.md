@@ -11,6 +11,11 @@ GMS provides an administrative platform for managing essential gym operations, i
 
 The application follows a multi-layered architecture to maintain separation of concerns and keep business logic independent from presentation and data-access responsibilities.
 
+Login Credentials {
+SuperAdmin : omar.hain@gmail.com P@ssw0rd
+Admin : Ahmed.Mostafa@gmail.com P@ssw0rd
+}
+
 ## Core Features
 
 - **Dashboard:** Centralized overview of gym operations.
